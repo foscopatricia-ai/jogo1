@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explorando o Corpo Humano</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧬 Explorando o Corpo Humano</h1>
+            <p class="subtitle">Descubra como seu corpo funciona de forma divertida e interativa!</p>
+            <div class="header-actions">
+                <button class="btn btn-success" onclick="playIntroAudio()">
+                    🔊 Ouvir Introdução
+                </button>
+                <button class="btn" onclick="toggleInstructions()">
+                    📖 Instruções
+                </button>
+            </div>
+        </header>
+
+        <div id="instructions" class="instructions-panel hidden">
+            <h3>💡 Como usar este recurso</h3>
+            <ol>
+                <li><strong>Escolha um sistema</strong> do corpo humano no menu abaixo</li>
+                <li><strong>Clique nos órgãos</strong> destacados para aprender sobre eles</li>
+                <li><strong>Ouça as explicações</strong> clicando nos botões de áudio 🔊</li>
+                <li><strong>Complete as atividades</strong> para testar seu conhecimento</li>
+                <li><strong>Explore livremente</strong> e no seu próprio ritmo!</li>
+            </ol>
+        </div>
+
+        <div class="main-content">
+            <div class="systems-menu">
+                <h2>⚙️ Sistemas do Corpo</h2>
+                <div class="system-card" onclick="loadSystem('digestorio')" tabindex="0" data-system="digestorio">
+                    <span class="system-icon">🍎</span>
+                    <div class="system-info">
+                        <strong>Sistema Digestório</strong>
+                        <p>Transformação dos alimentos</p>
+                    </div>
+                </div>
+                <div class="system-card" onclick="loadSystem('respiratorio')" tabindex="0" data-system="respiratorio">
+                    <span class="system-icon">🫁</span>
+                    <div class="system-info">
+                        <strong>Sistema Respiratório</strong>
+                        <p>Captação de oxigênio</p>
+                    </div>
+                </div>
+                <div class="system-card" onclick="loadSystem('circulatorio')" tabindex="0" data-system="circulatorio">
+                    <span class="system-icon">❤️</span>
+                    <div class="system-info">
+                        <strong>Sistema Circulatório</strong>
+                        <p>Transporte de sangue</p>
+                    </div>
+                </div>
+                <div class="system-card" onclick="loadSystem('nervoso')" tabindex="0" data-system="nervoso">
+                    <span class="system-icon">🧠</span>
+                    <div class="system-info">
+                        <strong>Sistema Nervoso</strong>
+                        <p>Controle e coordenação</p>
+                    </div>
+                </div>
+                <div class="system-card" onclick="loadSystem('urinario')" tabindex="0" data-system="urinario">
+                    <span class="system-icon">💧</span>
+                    <div class="system-info">
+                        <strong>Sistema Urinário</strong>
+                        <p>Filtragem e eliminação</p>
+                    </div>
+                </div>
+                <div class="system-card" onclick="loadSystem('esqueletico')" tabindex="0" data-system="esqueletico">
+                    <span class="system-icon">🦴</span>
+                    <div class="system-info">
+                        <strong>Sistema Esquelético</strong>
+                        <p>Sustentação e proteção</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="interactive-area">
+                <h2 id="system-title">👈 Escolha um sistema para começar</h2>
+                
+                <div class="progress-section">
+                    <div class="progress-label">
+                        <span>📊 Seu Progresso</span>
+                        <span id="progress-text">0/6 sistemas completados</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress" style="width: 0%">0%</div>
+                    </div>
+                </div>
+                
+                <div class="body-diagram" id="body-diagram">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🧍</div>
+                        <p style="font-size: 1.1rem; font-weight: 500;">Selecione um sistema do corpo no menu ao lado para explorar os órgãos e suas funções!</p>
+                    </div>
+                </div>
+
+                <div class="info-panel" id="info-panel">
+                    <p style="color: #9ca3af;">👆 Clique em um órgão no diagrama acima para ver informações detalhadas aqui.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="activity-section hidden" id="activity-section">
+            <h2>🎯 Atividade: Teste seus conhecimentos!</h2>
+            <div id="quiz-container"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
